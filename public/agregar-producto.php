@@ -25,6 +25,7 @@
                         <input type="text" name="nombre" id="nombre" required>
                     </div>
                     <br>
+                    
                     <div class="campo">
                         <label for="categoria">Categoría:</label>
                         <input type="text" name="categoria" id="categoria" required>

@@ -32,6 +32,7 @@
                             <a href="producto-detalle.php?id=1" class="enlace-detalle">Ver detalle</a>
                         </div>
                 </article>
+
                 <article>
                     <img src="https://placehold.co/200x150" alt="Detalle de foto">
                         <div class="tarjeta-producto-info">
@@ -42,6 +43,7 @@
                             <a href="producto-detalle.php?id=1" class="enlace-detalle">Ver detalle</a>
                         </div>
                 </article>
+
                 <article>
                     <img src="https://placehold.co/200x150" alt="Detalle de foto">
                         <div class="tarjeta-producto-info">
@@ -52,6 +54,7 @@
                             <a href="producto-detalle.php?id=1" class="enlace-detalle">Ver detalle</a>
                         </div>
                 </article>
+                
                 <article>
                     <img src="https://placehold.co/200x150" alt="Detalle de foto">
                         <div class="tarjeta-producto-info">

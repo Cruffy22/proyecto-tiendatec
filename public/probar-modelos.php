@@ -1,0 +1,27 @@
+<?php
+declare(strict_types=1);
+
+require_once __DIR__.'/../src/modelos/Categoria.php';
+require_once __DIR__.'/../src/modelos/Producto.php';
+
+
+$perifericos =new Categoria('Perifericos');
+$audio =new Categoria ('Audio');
+
+echo $perifericos->obtenernombre(). '<br>';
+echo $audio->obtenernombre().'<br>---------------<br>';
+
+#$intento = new Producto(1, 'Mouse', new Categoria ('Periféricos'), 499.00, 'Texto', 25, 'img.png');
+$mouse = Producto::desdeArreglo([
+    'id'=> 1,
+    'nombre'=> 'Mouse Inalámbrico',
+    'categoria'=> 'Periférico',
+    'precio'=> 499.00,
+    'descripcion'=> 'Mouse inalámbrico con alta precisión' ,
+    'stock'=> 25,
+    'imagen'=> 'https://placehold.co/200x150?text=Mouse'
+]);
+
+echo $mouse->obtenerNombre(). '('.$mouse->obtenerCategoria()->obtenerNombre().') y cuesta '.$mouse->obtenerPrecioFormateado().'<br>';
+echo $mouse->estaDisponible()? 'Existe producto' : 'Agotado';
+?>
