@@ -1,18 +1,65 @@
 [
     {
-        "id":1,
-        "nombre":"Mouse Inalámbrico",
-        "categoría":"Periféricos",
+        "id": 1,
+        "nombre": "Mouse Inalámbrico",
+        "categoria": "Periféricos",
         "precio": 299.00,
-        "descripción": "Mouse Inalámbrico con alta precisión y diseño ergonómico.",
-        "stock":25
+        "descripcion": "Mouse inalámbrico con alta precisión y diseño ergonómico.",
+        "stock": 25,
+        "imagen": "https://placehold.co/200x150?text=Mouse"
     },
     {
-        "id":2,
-        "nombre":"Teclado Mecánico",
-        "categoría":"Periféricos",
+        "id": 2,
+        "nombre": "Teclado Mecánico",
+        "categoria": "Periféricos",
         "precio": 899.00,
-        "descripción": "Teclado Mecánico acá bien perro.",
-        "stock":12
+        "descripcion": "Teclado mecánico con switches rojos e iluminación RGB.",
+        "stock": 12,
+        "imagen": "https://placehold.co/200x150?text=Teclado"
+    },
+    {
+        "id": 3,
+        "nombre": "Audífonos con Micrófono",
+        "categoria": "Audio",
+        "precio": 549.50,
+        "descripcion": "Audífonos over-ear con micrófono para clases en línea.",
+        "stock": 8,
+        "imagen": "https://placehold.co/200x150?text=Audifonos"
+    },
+    {
+        "id": 4,
+        "nombre": "Bocina Bluetooth",
+        "categoria": "Audio",
+        "precio": 780.00,
+        "descripcion": "Bocina portátil con ocho horas de batería.",
+        "stock": 0,
+        "imagen": "https://placehold.co/200x150?text=Bocina"
+    },
+    {
+        "id": 5,
+        "nombre": "Memoria USB 64 GB",
+        "categoria": "Almacenamiento",
+        "precio": 149.00,
+        "descripcion": "Memoria USB 3.0 de 64 GB con carcasa metálica.",
+        "stock": 40,
+        "imagen": "https://placehold.co/200x150?text=USB"
+    },
+    {
+        "id": 6,
+        "nombre": "Disco Duro Externo 1 TB",
+        "categoria": "Almacenamiento",
+        "precio": 1199.00,
+        "descripcion": "Disco duro portátil de 1 TB con conexión USB 3.0.",
+        "stock": 6,
+        "imagen": "https://placehold.co/200x150?text=Disco"
+    },
+    {
+        "id": 7,
+        "nombre": "Webcam Full HD",
+        "categoria": "Periféricos",
+        "precio": 629.00,
+        "descripcion": "Webcam 1080p con micrófono integrado.",
+        "stock": 15,
+        "imagen": "https://placehold.co/200x150?text=Webcam"
     }
 ]

@@ -1,27 +1,20 @@
 <?php
 declare(strict_types=1);
 
-require_once __DIR__.'/../src/modelos/Categoria.php';
-require_once __DIR__.'/../src/modelos/Producto.php';
+require_once __DIR__ . '/../src/datos/RepositorioProductos.php';
 
+$repositorio = new RepositorioProductos(__DIR__ . '/../datos/datos.json');
 
-$perifericos =new Categoria('Perifericos');
-$audio =new Categoria ('Audio');
+echo '<pre>';
+echo 'Registros leidos: ' . count($repositorio->obtenerTodos()) . "\n";
+echo 'Primer nombre: ' . $repositorio->obtenerTodos()[0]['nombre'] . "\n";
+echo '</pre>';
+echo '<pre>';
+echo 'Busco el id 3: ' . $repositorio->buscarPorId(3)->obtenerNombre() . "\n";
 
-echo $perifericos->obtenernombre(). '<br>';
-echo $audio->obtenernombre().'<br>---------------<br>';
-
-#$intento = new Producto(1, 'Mouse', new Categoria ('Periféricos'), 499.00, 'Texto', 25, 'img.png');
-$mouse = Producto::desdeArreglo([
-    'id'=> 1,
-    'nombre'=> 'Mouse Inalámbrico',
-    'categoria'=> 'Periférico',
-    'precio'=> 499.00,
-    'descripcion'=> 'Mouse inalámbrico con alta precisión' ,
-    'stock'=> 25,
-    'imagen'=> 'https://placehold.co/200x150?text=Mouse'
-]);
-
-echo $mouse->obtenerNombre(). '('.$mouse->obtenerCategoria()->obtenerNombre().') y cuesta '.$mouse->obtenerPrecioFormateado().'<br>';
-echo $mouse->estaDisponible()? 'Existe producto' : 'Agotado';
-?>
+try {
+    $repositorio->buscarPorId(9999);
+} catch (OutOfBoundsException $error) {
+    echo 'Busco el id 9999: ' . $error->getMessage() . "\n";
+}
+echo '</pre>';

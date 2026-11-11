@@ -1,3 +1,12 @@
+<?php
+declare(strict_types=1);
+
+require_once __DIR__ . '/../src/datos/RepositorioProductos.php';
+require_once __DIR__ . '/../src/utilidades/vistas.php';
+
+$repositorio = new RepositorioProductos(__DIR__ . '/../datos/datos.json');
+$productos = $repositorio->obtenerTodos();
+?>
 <!DOCTYPE html>
 <html lang="es">
     <head>
@@ -19,63 +28,12 @@
         </header>
 
         <main>
-            <h2>Catálogo<h2>
+            <h2>Catálogo</h2>
             <a href="agregar-producto.php" class="boton-agregar">Agregar Producto +</a>
             <section class="tarjetas-productos">
-                <article>
-                    <img src="https://placehold.co/200x150" alt="Detalle de foto">
-                        <div class="tarjeta-producto-info">
-                            <h3>Mouse Inalámbrico </h3>
-                            <p class="etiqueta-categoria"> Categoría: Periféricos</p>
-                            <p class="texto-secundario">Texto de detalle de producto</p>
-                            <p class="tarjeta-producto-precio">Precio:$299.99</p>
-                            <a href="producto-detalle.php?id=1" class="enlace-detalle">Ver detalle</a>
-                        </div>
-                </article>
-
-                <article>
-                    <img src="https://placehold.co/200x150" alt="Detalle de foto">
-                        <div class="tarjeta-producto-info">
-                            <h3>Mouse Inalámbrico </h3>
-                            <p class="etiqueta-categoria"> Categoría: Periféricos</p>
-                            <p class="texto-secundario">Texto de detalle de producto</p>
-                            <p class="tarjeta-producto-precio">Precio:$299.99</p>
-                            <a href="producto-detalle.php?id=1" class="enlace-detalle">Ver detalle</a>
-                        </div>
-                </article>
-
-                <article>
-                    <img src="https://placehold.co/200x150" alt="Detalle de foto">
-                        <div class="tarjeta-producto-info">
-                            <h3>Mouse Inalámbrico </h3>
-                            <p class="etiqueta-categoria"> Categoría: Periféricos</p>
-                            <p class="texto-secundario">Texto de detalle de producto</p>
-                            <p class="tarjeta-producto-precio">Precio:$299.99</p>
-                            <a href="producto-detalle.php?id=1" class="enlace-detalle">Ver detalle</a>
-                        </div>
-                </article>
-                
-                <article>
-                    <img src="https://placehold.co/200x150" alt="Detalle de foto">
-                        <div class="tarjeta-producto-info">
-                            <h3>Mouse Inalámbrico </h3>
-                            <p class="etiqueta-categoria"> Categoría: Periféricos</p>
-                            <p class="texto-secundario">Texto de detalle de producto</p>
-                            <p class="tarjeta-producto-precio">Precio:$299.99</p>
-                            <a href="producto-detalle.php?id=1" class="enlace-detalle">Ver detalle</a>
-                        </div>
-                </article>
-                <article> 
-                    <h3>Teclado Mecánico </h3>
-                    <p> Categoría: Periféricos</p>
-                    <p>Precio:$899.99</p>
-                    <a href="producto-detalle.php?id=2">Ver detalle</a>
-                </article>
-
-            </section>
-            <section>
-                <h2>Productos Destacados</h2>
-                <p>Encuentra los mejores productos en Tienda Tec.</p>
+                <?php foreach ($productos as $producto): ?>
+                    <?php mostrarTarjetaProducto($producto); ?>
+                <?php endforeach; ?>
             </section>
         </main>
         <footer>
