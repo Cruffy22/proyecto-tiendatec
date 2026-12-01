@@ -1,3 +1,21 @@
+<?php
+declare(strict_types=1);
+
+require_once __DIR__ . '/../src/datos/conectar.php';
+require_once __DIR__ . '/../src/datos/ProductoDAO.php';
+require_once __DIR__ . '/../src/utilidades/vistas.php';
+require_once __DIR__ . '/../src/datos/RepositorioProductos.php';
+
+$destacados = [];
+$servicioDisponible = true;
+
+try {
+    $destacados = array_slice((new ProductoDAO(conectar()))->obtenerTodos(), 0, 3);
+} catch (AccesoDatosException $error) {
+    $servicioDisponible = false;
+    marcarServicioNoDisponible();
+}
+?>
 <!DOCTYPE html>
 <html lang="es">
     <head>
@@ -20,9 +38,15 @@
 
         <main>
             <section>
-                <h2>Productos Destacados</h2>
-                <p>Encuentra los mejores productos en Tienda Tec.</p>
-            </section>
+                <?php if ($servicioDisponible): ?>
+                <section class="tarjetas-productos">
+                    <?php foreach ($destacados as $producto): ?>
+                        <?php mostrarTarjetaProducto($producto, 3); ?>
+                    <?php endforeach; ?>
+                </section>
+                <?php else: ?>
+                    <?php mostrarAvisoServicio(); ?>
+                <?php endif; ?>
         </main>
         <footer>
             <p>&copy; 2026 Tienda Tec. Todos los derechos reservados.</p>
